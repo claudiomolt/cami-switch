@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claudio & Camila — Switch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #1a2540 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            background: rgba(26, 37, 64, 0.8);
+            border-radius: 20px;
+            padding: 40px 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 140, 0, 0.2);
+            text-align: center;
+        }
+
+        .title {
+            color: #ff8c00;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .image-container {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 140, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .toggle-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .mode-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .mode-label.active {
+            color: #2563eb;
+        }
+
+        .mode-label.inactive {
+            color: #666;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 70px;
+            height: 40px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #666;
+            transition: 0.4s;
+            border-radius: 40px;
+            border: 2px solid #ff8c00;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 32px;
+            width: 32px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .content {
+            min-height: 150px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mode-description {
+            display: none;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .mode-description.active {
+            display: block;
+        }
+
+        .mode-description h3 {
+            color: #ff8c00;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .competitive {
+            color: #ff6b6b;
+        }
+
+        .cooperative {
+            color: #51cf66;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid rgba(255, 140, 0, 0.1);
+            padding-top: 20px;
+        }
+
+        .footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            color: #ff8c00;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .toggle-wrapper {
+                gap: 15px;
+            }
+
+            .mode-label {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">💀 Relación: Switch</div>
+
+        <div class="image-container">
+            <img src="mj-grid.png" alt="Switch Competitivo/Cooperativo">
+        </div>
+
+        <div class="toggle-wrapper">
+            <span class="mode-label competitive active" id="competitiveLabel">Competitivo</span>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="mode-label cooperative" id="cooperativeLabel">Cooperativo</span>
+        </div>
+
+        <div class="content">
+            <div class="mode-description competitive active" id="competitiveDesc">
+                <h3 🔴 Competitivo</h3>
+                <p>La relación como un juego. Ganar, demostrar, competir por atención. Cada uno en su esquina peleando por tener razón. Dinámicas de poder, victorias y derrotas.</p>
+                <p style="margin-top: 15px; font-style: italic; color: #999;">Desgasta. Pero a veces es necesario para definir límites.</p>
+            </div>
+
+            <div class="mode-description cooperative" id="cooperativeDesc">
+                <h3 🟢 Cooperativo</h3>
+                <p>La relación como un equipo. Construir juntos, ganar como pareja, resolver como aliados. Cada uno cuida al otro. Dinámicas de apoyo, victorias compartidas.</p>
+                <p style="margin-top: 15px; font-style: italic; color: #999;">Sana. Sostenible. Lo que queremos ser.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made with 💀 by Claudio | Claudio & Camila</p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/agustinkassis/cami-switch" target="_blank">GitHub</a> ·
+                <a href="https://cami-switch.vercel.app" target="_blank">Live Demo</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('modeToggle');
+        const competitiveDesc = document.getElementById('competitiveDesc');
+        const cooperativeDesc = document.getElementById('cooperativeDesc');
+        const competitiveLabel = document.getElementById('competitiveLabel');
+        const cooperativeLabel = document.getElementById('cooperativeLabel');
+
+        toggle.addEventListener('change', () => {
+            competitiveDesc.classList.toggle('active');
+            cooperativeDesc.classList.toggle('active');
+            competitiveLabel.classList.toggle('active');
+            cooperativeLabel.classList.toggle('active');
+        });
+
+        // Persist preference
+        const savedMode = localStorage.getItem('relationMode');
+        if (savedMode === 'cooperative') {
+            toggle.checked = true;
+            competitiveDesc.classList.remove('active');
+            cooperativeDesc.classList.add('active');
+            competitiveLabel.classList.remove('active');
+            cooperativeLabel.classList.add('active');
+        }
+
+        toggle.addEventListener('change', () => {
+            localStorage.setItem('relationMode', toggle.checked ? 'cooperative' : 'competitive');
+        });
+    </script>
+</body>
+</html>
